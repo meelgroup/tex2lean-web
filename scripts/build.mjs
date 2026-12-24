@@ -1,5 +1,6 @@
-import { mkdir, copyFile, readdir } from 'node:fs/promises';
+import { mkdir, copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { marked } from 'marked';
 // Explicit allowlist: internal documentation never enters the Pages artifact.
 const files = [
   'index.html', 'tutorial.html', 'cli.html', 'assets/styles.css', 'assets/main.js',
@@ -13,4 +14,8 @@ for (const file of files) {
   await copyFile(file, `_site/${file}`);
 }
 await copyFile('.nojekyll', '_site/.nojekyll');
-console.log(`Built ${files.length} public files into _site/`);
+
+const template = await readFile('scripts/blog.html', 'utf8');
+const post = marked.parse(await readFile('blog.md', 'utf8'));
+await writeFile('_site/blog.html', template.replace('<!-- post -->', () => post));
+console.log('Built public site into _site/');

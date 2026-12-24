@@ -14,7 +14,7 @@ menu.addEventListener('click', () => {
   navigation.classList.toggle('is-open', expanded);
 });
 for (const nav of [navigation, pageNavigation]) {
-  nav.addEventListener('click', (event) => {
+  nav?.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeMenu();
   });
 }
@@ -32,7 +32,7 @@ function revealLinkedAnswer() {
 window.addEventListener('hashchange', revealLinkedAnswer);
 revealLinkedAnswer();
 // Highlight the section being read in the second header row.
-if ('IntersectionObserver' in window) {
+if (pageNavigation && 'IntersectionObserver' in window) {
   const links = [...pageNavigation.querySelectorAll('a[href^="#"]')];
   const sections = new Map();
   for (const link of links) {

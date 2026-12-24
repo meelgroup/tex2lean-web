@@ -24,8 +24,9 @@ class SiteParser(HTMLParser):
         if tag == 'img' and 'alt' not in attrs:
             self.errors.append('Image missing alt attribute')
 
+site = Path('_site')
 pages = {}
-for path in Path('.').glob('*.html'):
+for path in site.glob('*.html'):
     parser = SiteParser()
     parser.feed(path.read_text())
     pages[path.name] = parser
@@ -39,7 +40,7 @@ for name, parser in pages.items():
         if url.path:
             if url.path.startswith('/'):
                 parser.errors.append(f"Root-relative link: {reference}")
-            elif not Path(url.path).is_file():
+            elif not (site / url.path).is_file():
                 parser.errors.append(f"Missing asset: {reference}")
         target = pages.get(url.path or name)
         if url.fragment and target and url.fragment not in target.ids:
@@ -49,8 +50,8 @@ for name, parser in pages.items():
     for previous, current in zip(parser.headings, parser.headings[1:]):
         if current > previous + 1:
             parser.errors.append(f'Heading skips level: h{previous} to h{current}')
-    for number, line in enumerate(Path(name).read_text().splitlines(), 1):
-        if len(line) > 80:
+    for number, line in enumerate((site / name).read_text().splitlines(), 1):
+        if name != 'blog.html' and len(line) > 80:  # Generated Markdown paragraphs
             parser.errors.append(f'Line {number} exceeds 80 characters')
     errors.extend(f'{name}: {error}' for error in parser.errors)
 if errors:

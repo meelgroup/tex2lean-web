@@ -6,15 +6,15 @@ The reviewed editorial plan and its source evidence are in [docs/content-plan.md
 
 ## Local preview
 
-Requires Node.js 22+ and Python 3. No packages need to be installed.
+Requires Node.js 22+ and Python 3.
 
 ```sh
+npm ci
 npm run check
-npm run build
 npm run preview
 ```
 
-Open http://localhost:4173. The root page also works without a build; the build explicitly copies only public assets to `_site/`.
+Open http://localhost:4173. The check command builds the site in `_site/` before validating it. Run `npm run build` after edits to refresh the preview.
 
 ## GitHub Pages
 
@@ -25,6 +25,10 @@ This repository's visibility is maintained as configured. Private repository Pag
 Relative asset links support both the project path and the configured custom domain.
 
 ## Editing
+
+- `blog.md` contains the release post. The build renders Markdown into
+  `blog.html` using Marked and `scripts/blog.html`. Use one `#` title,
+  `##` for sections and `###` for subsections.
 
 - `index.html`: introduction, CLI/VS Code entry points, and FAQ.
 - `cli.html`: nine-step terminal walkthrough, statement review, proof checks,

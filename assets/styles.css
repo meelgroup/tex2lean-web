@@ -1130,3 +1130,22 @@ details[open] > summary > span {
   white-space: nowrap;
   border: 0;
 }
+
+.blog {
+  max-width: 740px;
+  padding-block: clamp(36px, 6vw, 80px);
+  font-size: 18px;
+}
+.blog h1 {
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+.blog h2 {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.blog h3 {
+  margin: 28px 0 12px;
+  color: var(--green-dark);
+}
